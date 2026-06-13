@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kevin Jonathan | Portfolio with Animated Background Slideshow</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* ========== HERO SECTION WITH BACKGROUND SLIDESHOW (5 IMAGES) ========== */
+    .hero {
+      position: relative;
+      color: white;
+      text-align: center;
+      padding: 3rem 1.5rem 4rem;
+      border-bottom-left-radius: 2rem;
+      border-bottom-right-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.25);
+      overflow: hidden;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Background slideshow container */
+    .slideshow-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      z-index: 1;
+    }
+
+    /* Active slide visible */
+    .slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    /* Dark overlay for better text readability */
+    .hero .overlay-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 3;
+      backdrop-filter: blur(2px);
+    }
+
+    /* Content container above background */
+    .hero .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero img {
+      width: 350px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.4);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+      margin-bottom: 1.2rem;
+      transition: transform 0.3s ease, box-shadow 0.3s;
+      background: #1e293b;
+    }
+
+    .hero img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 18px 32px rgba(0,0,0,0.5);
+      border-color: rgba(255,255,255,0.7);
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff, #f0f4ff, #e0e7ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.6rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      font-weight: 500;
+      background: rgba(0,0,0,0.45);
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      backdrop-filter: blur(5px);
+      margin-top: 0.5rem;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* ========== NAVIGATION ========== */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      background: white;
+      margin: -1.8rem 1rem 1rem 1rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 60px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      color: #1e293b;
+      transition: all 0.2s;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav a i {
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      background: #0f172a;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ========== MAIN SECTIONS ========== */
+    main {
+      max-width: 1280px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem 2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+      transition: all 0.2s;
+      border: 1px solid #eef2ff;
+    }
+
+    section:hover {
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 5px solid #2563eb;
+      padding-left: 1.2rem;
+      color: #0f172a;
+    }
+
+    h2 i {
+      color: #2563eb;
+      font-size: 1.8rem;
+    }
+
+    .about p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #334155;
+      max-width: 85%;
+    }
+
+    .education ul, .hobbies ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .education li, .hobbies li {
+      background: #f1f5f9;
+      padding: 0.8rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 auto;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+
+    .skill {
+      background: #fefefe;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      text-align: center;
+      transition: all 0.25s ease;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 12px -8px rgba(0,0,0,0.05);
+    }
+
+    .skill:hover {
+      transform: translateY(-6px);
+      border-color: #cbd5e1;
+      box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+    }
+
+    .skill i {
+      font-size: 2.5rem;
+      color: #2563eb;
+      margin-bottom: 0.6rem;
+    }
+
+    .skill p {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 0.5rem 0 0.8rem;
+    }
+
+    .skill img {
+      width: 100%;
+      max-height: 140px;
+      object-fit: cover;
+      border-radius: 1rem;
+      margin-top: 0.5rem;
+      background: #f1f5f9;
+    }
+
+    .experience p {
+      margin-bottom: 1rem;
+      background: #f8fafc;
+      padding: 0.8rem 1.2rem;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .project {
+      background: #fef9f0;
+      border-radius: 1.4rem;
+      padding: 1.5rem;
+      transition: all 0.25s;
+      border-left: 4px solid #2563eb;
+    }
+
+    .project h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact {
+      background: linear-gradient(115deg, #ffffff 0%, #f9fbfe 100%);
+    }
+
+    .contact-info {
+      background: #eef2ff;
+      padding: 1rem 1.5rem;
+      border-radius: 1.5rem;
+      margin-bottom: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .contact-info p {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .contact-info a {
+      color: #1e293b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-info a:hover {
+      color: #2563eb;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    label {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input, textarea {
+      padding: 0.9rem 1rem;
+      border-radius: 1rem;
+      border: 1.5px solid #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      background: #0f172a;
+      color: white;
+      font-weight: 700;
+      padding: 0.9rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: fit-content;
+      min-width: 180px;
+    }
+
+    button:hover {
+      background: #2563eb;
+      transform: scale(1.02);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #0f172a;
+      color: #cbd5e6;
+      margin-top: 1.5rem;
+      border-top-left-radius: 2rem;
+      border-top-right-radius: 2rem;
+    }
+
+    @media (max-width: 780px) {
+      .hero h1 { font-size: 2rem; }
+      .tagline { font-size: 0.9rem; }
+      nav { gap: 0.4rem; padding: 0.6rem 1rem; }
+      nav a { font-size: 0.75rem; padding: 0.4rem 0.8rem; }
+      h2 { font-size: 1.7rem; }
+      .about p { max-width: 100%; }
+      .skills-list { grid-template-columns: 1fr; }
+      section { padding: 1.5rem; }
+      .contact-info { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      nav a span { display: none; }
+      nav a i { margin: 0; font-size: 1.2rem; }
+      nav a { padding: 0.5rem; }
+    }
+
+    /* fade animation helper */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Header with 5-image background slideshow -->
+  <header class="hero">
+    <!-- Background slideshow container (5 pictures) -->
+    <div class="slideshow-bg" id="slideshowBg">
+      <!-- 5 background images - use placeholders but you can replace URLs with your own 5 images -->
+      <div class="slide" style="background-image: url('Website Development.jpeg');"></div>
+      <div class="slide" style="background-image: url('Video Editing.jpeg');"></div>
+      <div class="slide" style="background-image: url('media edits.jpeg');"></div>
+      <div class="slide" style="background-image: url('Social Media Content.png');"></div>
+      <div class="slide" style="background-image: url('MS Office.jpeg');"></div>
+    </div>
+    <!-- Semi-transparent overlay for better text contrast -->
+    <div class="overlay-bg"></div>
+    
+    <div class="hero-content">
+      <img src="image1.jpg" alt="Kevin Jonathan profile photo">
+      <h1>M. KEVIN JONATHAN</h1>
+      <p class="tagline">Website Creator • Digital Media Specialist • Online Freelancer</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#about"><i class="fas fa-user"></i><span> About</span></a>
+    <a href="#education"><i class="fas fa-graduation-cap"></i><span> Education</span></a>
+    <a href="#skills"><i class="fas fa-lightbulb"></i><span> Skills</span></a>
+    <a href="#experience"><i class="fas fa-briefcase"></i><span> Experience</span></a>
+    <a href="#projects"><i class="fas fa-diagram-project"></i><span> Projects</span></a>
+    <a href="#hobbies"><i class="fas fa-heart"></i><span> Hobbies</span></a>
+    <a href="#contact"><i class="fas fa-envelope"></i><span> Contact</span></a>
+  </nav>
+  
+  <main>
+    <!-- About Section -->
+    <section id="about" class="about">
+      <h2><i class="fas fa-user"></i> About Me</h2>
+      <p>
+        Hi, I’m Kevin Jonathan, a passionate Freelancer specializing in Web Designing, Media Editing, and MS Office. 
+        My goal is to help businesses and individuals build powerful digital brands while funding my studies at JKUAT. 
+        With creativity, precision, and modern techniques, I deliver solutions that stand out.
+      </p>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="education">
+      <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+      <ul>
+        <li><i class="fas fa-book"></i> <strong>2024 - Present:</strong> Jomo Kenyatta University Of Agriculture and Technology</li>
+        <li><i class="fas fa-school"></i> <strong>2020 - 2023:</strong> Moi Forces Academy Mombasa – KCSE</li>
+        <li><i class="fas fa-book-open"></i> <strong>2016 - 2019:</strong> Boyani Primary School – KCPE</li>
+      </ul>
+    </section>
+
+    <!-- Skills with images -->
+    <section id="skills" class="skills">
+      <h2><i class="fas fa-lightbulb"></i> Skills</h2>
+      <div class="skills-list">
+        <div class="skill"><i class="fas fa-photo-video"></i> <p>Media Editing</p>
+          <img src="media edits.jpeg" alt="Media editing" loading="lazy">
+        </div>
+        <div class="skill"><i class="fas fa-code"></i> <p>Website Development</p>
+          <img src="Website Development.jpeg" alt="Website development" loading="lazy">
+        </div>
+        <div class="skill"><i class="fas fa-file-word"></i> <p>MS Office</p>
+          <img src="MS Office.jpeg" alt="MS Office" loading="lazy">
+        </div>
+        <div class="skill"><i class="fas fa-video"></i> <p>Video Editing</p>
+          <img src="Video Editing.jpeg" alt="Video editing" loading="lazy">
+        </div>
+        <div class="skill"><i class="fab fa-instagram"></i> <p>Social Media Content</p>
+          <img src="Social Media Content.png" alt="Social media content" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="experience">
+      <h2><i class="fas fa-briefcase"></i> Experience</h2>
+      <p><i class="fas fa-building"></i> Since 2023, I have gained hands-on experience in website design, digital media editing, and content creation, working on both personal and client-based projects.</p>
+      <p><i class="fas fa-chart-line"></i> I have successfully contributed to branding, social media management, and video production, helping businesses grow their digital presence with engaging content and robust web solutions.</p>
+      <p><i class="fas fa-brain"></i> My journey has strengthened my skills in problem-solving, creativity, and technology, while building a professional foundation as an online freelancer trusted by local entrepreneurs.</p>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="projects">
+      <h2><i class="fas fa-diagram-project"></i> Projects</h2>
+      <div class="projects-grid">
+        <div class="project">
+          <h3><i class="fas fa-globe"></i> Project One</h3>
+          <p>Company Website Design – <strong>AswansterHoldings</strong>. Designed and developed the official website with modern design, SEO optimization, and user-friendly navigation, resulting in increased client engagement.</p>
+        </div>
+        <div class="project">
+          <h3><i class="fas fa-video"></i> Project Two</h3>
+          <p>Video Editing for YouTube, TikTok, and social media. Used creative transitions, subtitles, and branding to boost engagement by over 40% across multiple campaigns.</p>
+        </div>
+        <div class="project">
+          <h3><i class="fab fa-facebook"></i> Project Three</h3>
+          <p>Social Media Management – Managed and grew accounts through consistent high-quality content, scheduling, and audience engagement, helping brands triple their reach within months.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hobbies -->
+    <section id="hobbies" class="hobbies">
+      <h2><i class="fas fa-heart"></i> Hobbies</h2>
+      <ul>
+        <li><i class="fas fa-book"></i> Reading & Research</li>
+        <li><i class="fas fa-laptop-code"></i> Technology & Innovation</li>
+        <li><i class="fas fa-puzzle-piece"></i> Problem Solving</li>
+        <li><i class="fas fa-paint-brush"></i> Arts</li>
+        <li><i class="fas fa-pen"></i> Writing</li>
+        <li><i class="fas fa-dumbbell"></i> Workouts</li>
+        <li><i class="fas fa-film"></i> Movies</li>
+        <li><i class="fas fa-music"></i> Music & Sports</li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <h2><i class="fas fa-envelope"></i> Contact</h2>
+      <div class="contact-info">
+        <p><i class="fas fa-envelope"></i> Email: <a href="mailto:kevinmuzigo@gmail.com">kevinmuzigo@gmail.com</a></p>
+        <p><i class="fas fa-phone-alt"></i> Phone: 0700661102</p>
+        <p><i class="fas fa-map-marker-alt"></i> Location: Syokimau, Kenya</p>
+        <p><i class="fas fa-smile-wink"></i> In need of any services? Feel free to send a message below!</p>
+      </div>
+
+      <form action="https://formspree.io/f/xyzdzgqq" method="POST">
+        <label for="name"><i class="fas fa-user"></i> Name:</label>
+        <input type="text" name="name" id="name" placeholder="Enter your name" required>
+
+        <label for="email"><i class="fas fa-envelope"></i> Email:</label>
+        <input type="email" name="_replyto" id="email" placeholder="Enter your email" required>
+
+        <label for="message"><i class="fas fa-comment"></i> Message:</label>
+        <textarea name="message" id="message" placeholder="Write your message" required></textarea>
+
+        <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 M. Kevin Jonathan | All Rights Reserved | Dynamic Background Slideshow</p>
+  </footer>
+
+  <!-- JavaScript for background slideshow (5 images auto-cycling) -->
+  <script>
+    (function() {
+      // Get all slide elements (5 background images)
+      const slides = document.querySelectorAll('.slide');
+      let currentIndex = 0;
+      const totalSlides = slides.length;
+      let intervalId;
+
+      // Function to show a specific slide index
+      function showSlide(index) {
+        // Remove active class from all slides
+        slides.forEach((slide, i) => {
+          slide.classList.remove('active');
+        });
+        // Add active class to current slide
+        slides[index].classList.add('active');
+      }
+
+      // Function to go to next slide
+      function nextSlide() {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        showSlide(currentIndex);
+      }
+
+      // Start slideshow (change every 5 seconds for smooth viewing)
+      function startSlideshow() {
+        if (intervalId) clearInterval(intervalId);
+        intervalId = setInterval(nextSlide, 5000);
+      }
+
+      // Initialize: show first slide and start rotation
+      if (slides.length > 0) {
+        // Set first slide as active initially
+        slides[0].classList.add('active');
+        startSlideshow();
+        
+        // Optional: pause slideshow on hover (enhances user experience)
+        const heroSection = document.querySelector('.hero');
+        if (heroSection) {
+          heroSection.addEventListener('mouseenter', () => {
+            if (intervalId) clearInterval(intervalId);
+          });
+          heroSection.addEventListener('mouseleave', () => {
+            startSlideshow();
+          });
+        }
+      }
+
+      // Smooth scroll for navigation
+      document.querySelectorAll('nav a[href^="#"], a[href^="#"]:not([href="#"])').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href').substring(1);
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            e.preventDefault();
+            targetElement.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+            history.pushState(null, null, `#${targetId}`);
+          }
+        });
+      });
+
+      // Active nav highlight based on scroll
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('nav a');
+      function highlightNav() {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 100;
+          const sectionBottom = sectionTop + section.offsetHeight;
+          if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+            current = section.getAttribute('id');
+          }
+        });
+        navLinks.forEach(link => {
+          link.style.background = '';
+          link.style.color = '#1e293b';
+          const href = link.getAttribute('href').substring(1);
+          if (href === current && current !== '') {
+            link.style.background = '#0f172a';
+            link.style.color = 'white';
+          }
+        });
+      }
+      window.addEventListener('scroll', highlightNav);
+      window.addEventListener('load', highlightNav);
+    })();
+  </script>
+</body>
+</html>
